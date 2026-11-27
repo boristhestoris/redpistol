@@ -36,12 +36,8 @@ SWEP.FireLightSize = 250
 SWEP.FireLightTime = 0.1
 SWEP.FireLightColor = Color(255, 70, 10)
 
-function SWEP:BulletTypes()
-    AddAmmoType:flamepistol
-    
-local.flamepistol = 
-
-
+function SWEP:FireBullets
+    local bullet:
 
 function SWEP:CanPrimaryAttack()
     if self:Clip1() <= 0 then
@@ -103,9 +99,11 @@ function SWEP:SecondaryAttack()
         end
     end
 
-function SWEP:Reload()
+    function SWEP:Reload()
     self:DefaultReload(ACT_VM_RELOAD)
-    self:EmitSound("weapons/pistol/reload1.wav")
+    if self:Clip2() <= 0 and owner 
+    self:EmitSound("Weapon_Pistol.Reload")
+
 end
 
 if CLIENT then
