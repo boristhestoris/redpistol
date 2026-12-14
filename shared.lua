@@ -37,8 +37,21 @@ SWEP.FireLightTime = 0.1
 SWEP.FireLightColor = Color(255, 70, 10)
 
 function SWEP:FireBullets
-    local bullet:
+    local bullet = {}
+bullet.Num = 1
+bullet.Src = owner:GetShootPos()
+bullet.Dir = owner:GetAimVector(1)
+bullet.Spread = Vector(0, 0, 0)
+bullet.Tracer = 1
+bullet.Force = 12
+bullet.Damage = 15
+bullet.Ammo = Pistol -- Change later if GMod does not recognise "Pistol" as a designated ammo type.
 
+
+    if SERVER and IsValid(tr.entity) and not tr.Entity:IsWorld() then
+        tr.Entity:Ignite(8, 0)
+    end
+end
 function SWEP:CanPrimaryAttack()
     if self:Clip1() <= 0 then
         self:EmitSound("Weapon_Pistol.Empty")
@@ -54,7 +67,7 @@ function SWEP:PrimaryAttack()
 
     self:SetNextPrimaryFire(CurTime() + self.Primary.Delay)
     self:EmitSound("Weapon_Pistol.Single")
-    self:ShootBullet(15, 1, 0.02)
+    self:ShootBullet(15, 1, 0.02, Pistol, )
     self:TakePrimaryAmmo(1)
     self:SendWeaponAnim(ACT_VM_PRIMARYATTACK)
 
