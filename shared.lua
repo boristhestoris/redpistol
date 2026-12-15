@@ -36,6 +36,8 @@ SWEP.FireLightSize = 250
 SWEP.FireLightTime = 0.1
 SWEP.FireLightColor = Color(255, 70, 10)
 
+SWEP.AutoSwitchTo = true
+
 function SWEP:FireBullets
     local bullet = {}
 bullet.Num = 1
@@ -46,7 +48,6 @@ bullet.Tracer = 1
 bullet.Force = 12
 bullet.Damage = 15
 bullet.Ammo = Pistol -- Change later if GMod does not recognise "Pistol" as a designated ammo type.
-
 
     if SERVER and IsValid(tr.entity) and not tr.Entity:IsWorld() then
         tr.Entity:Ignite(8, 0)
@@ -113,9 +114,11 @@ function SWEP:SecondaryAttack()
     end
 
     function SWEP:Reload()
-    self:DefaultReload(ACT_VM_RELOAD)
-    if self:Clip2() <= 0 and owner 
+    if self:DefaultReload(ACT_VM_RELOAD)
+    elseif self:Clip2() == 0 and owner then
     self:EmitSound("Weapon_Pistol.Reload")
+
+    --Add reload sfx code here for the secondary firing mode (shotgun) as well.
 
 end
 
